@@ -1,17 +1,421 @@
 ---
-// 简历已并入「关于」页（/about#resume），这里只保留跳转，避免旧链接 404
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import resume from '../data/resume.json';
+
+const { header: resumeHeader, education: resumeEdu, strengths, works, projects, skills, extras } = resume;
+// 博客是公开页面：手机号 / 邮箱不外露
+const resumeContact = resumeHeader.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c));
+const resumeCity = resumeContact[0];
+const resumeMeta = resumeContact.slice(1);
 ---
 
 <!doctype html>
 <html lang="zh-CN">
 	<head>
-		<meta charset="utf-8" />
-		<meta http-equiv="refresh" content="0; url=/about" />
-		<meta name="robots" content="noindex" />
-		<link rel="canonical" href="/about" />
-		<title>简历已移至关于页</title>
+		<BaseHead
+			title={`简历 · ${SITE_TITLE}`}
+			description="姚玮烨的简历：AI 应用开发、Agent 与 MCP 工程化、大模型评测与蒸馏"
+		/>
 	</head>
 	<body>
-		<p>简历已经并入 <a href="/about">关于页</a>，正在跳转……</p>
+		<Header />
+		<main>
+<section class="resume-doc" id="resume">
+				<header class="doc-head">
+					<h1 class="doc-name">{resumeHeader.name}</h1>
+					<p class="doc-position">{resumeHeader.title}</p>
+
+					<p class="doc-contact">
+						<span>{resumeCity}</span>
+						{resumeMeta.map((m) => <span>{m}</span>)}
+						<a href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">GitHub</a>
+					</p>
+
+					<div class="doc-chips">
+						<span class="doc-chip">Python</span>
+						<span class="doc-chip">TypeScript</span>
+						<span class="doc-chip">PyTorch</span>
+						<span class="doc-chip">LangGraph</span>
+						<span class="doc-chip">MCP</span>
+						<span class="doc-chip">Unity</span>
+					</div>
+
+					<div class="doc-stats">
+						<span><b>{works.entries.length}</b> 段工作经历</span>
+						<span><b>{projects.entries.length}</b> 个项目 / 开源作品</span>
+						<span><b>3</b> 类 AI 落地：Agent · VLM · 大模型</span>
+					</div>
+				</header>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">01.</span>{resumeEdu.section}</h2>
+					<div class="doc-entry">
+						<div class="doc-entry-head">
+							<h3>{resumeEdu.title}</h3>
+							<span class="doc-time">{resumeEdu.date}</span>
+						</div>
+						<p class="doc-summary">{resumeEdu.sub}</p>
+					</div>
+				</section>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">02.</span>{strengths.section}</h2>
+					<ul class="doc-list">
+						{
+							strengths.items.map(([label, text]) => (
+								<li>
+									<strong>{label}：</strong>
+									{text}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">03.</span>{works.section}</h2>
+					{
+						works.entries.map((e) => (
+							<div class="doc-entry">
+								<div class="doc-entry-head">
+									<h3>{e.company}</h3>
+									<span class="doc-role">{e.role}</span>
+									<span class="doc-time">{e.date}</span>
+								</div>
+								<p class="doc-summary">{e.sub}</p>
+								<ul class="doc-list">
+									{e.items.map(([label, text]) => (
+										<li>
+											{label && <strong>{label}：</strong>}
+											{text}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</section>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">04.</span>{projects.section}</h2>
+					{
+						projects.entries.map((e) => (
+							<div class="doc-entry">
+								<div class="doc-entry-head">
+									<h3>{e.name}</h3>
+									<span class="doc-time">{e.meta}</span>
+								</div>
+								{e.tech && (
+									<p class="doc-tech">
+										<b>技术栈</b>
+										{e.tech}
+									</p>
+								)}
+								<ul class="doc-list">
+									{e.items.map(([label, text]) => (
+										<li>
+											{label && <strong>{label}：</strong>}
+											{text}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</section>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">05.</span>{skills.section}</h2>
+					<ul class="doc-skills">
+						{
+							skills.items.map(([label, text]) => (
+								<li>
+									<strong>{label}：</strong>
+									{text}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="doc-sec">
+					<h2><span class="doc-num">06.</span>{extras.section}</h2>
+					<ul class="doc-list">
+						{
+							extras.items.map(([label, text]) => (
+								<li>
+									{label && <strong>{label}：</strong>}
+									{text}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			main {
+				width: min(920px, 100% - 2em);
+				margin: 1.6em auto 3.5em;
+			}
+
+/* —— 简历区块（复刻参考站的信息排版） —— */
+			.resume-doc {
+				scroll-margin-top: 90px;
+				--doc-ink: #1c1a17;
+				--doc-accent: #2337ff;
+				--doc-muted: #5c574d;
+				--doc-line: rgba(28, 26, 23, 0.12);
+				--doc-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans SC', monospace;
+
+				padding: 2.4em 2.4em 2em;
+				border-radius: 18px;
+				background: rgba(255, 255, 255, 0.78);
+				-webkit-backdrop-filter: blur(18px) saturate(180%);
+				backdrop-filter: blur(18px) saturate(180%);
+				border: 1px solid rgba(255, 255, 255, 0.45);
+				box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+				color: var(--doc-ink);
+				font-size: 0.94em;
+				line-height: 1.75;
+				text-align: left;
+			}
+
+			.resume-doc .doc-head {
+				padding-bottom: 1.1em;
+				border-bottom: 1px solid var(--doc-line);
+			}
+
+			.resume-doc .doc-name {
+				margin: 0;
+				font-size: 1.9em;
+				font-weight: 700;
+				line-height: 1.2;
+				letter-spacing: 0.04em;
+			}
+
+			.resume-doc .doc-position {
+				margin: 0.3em 0 0;
+				font-size: 1em;
+				font-weight: 600;
+				color: var(--doc-accent);
+			}
+
+			.resume-doc .doc-contact {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.25em 0.9em;
+				margin: 0.75em 0 0;
+				font-size: 0.84em;
+				color: var(--doc-muted);
+			}
+
+			.resume-doc .doc-contact > * + *::before {
+				content: '|';
+				margin-right: 0.9em;
+				color: var(--doc-line);
+			}
+
+			.resume-doc .doc-contact a {
+				color: var(--doc-muted);
+				text-decoration: none;
+				border-bottom: 1px dotted currentColor;
+			}
+
+			.resume-doc .doc-contact a:hover {
+				color: var(--doc-accent);
+			}
+
+			.resume-doc .doc-chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em;
+				margin-top: 0.8em;
+			}
+
+			.resume-doc .doc-chip {
+				font-family: var(--doc-mono);
+				font-size: 0.72em;
+				line-height: 1.5;
+				padding: 1px 7px;
+				border-radius: 4px;
+				border: 1px solid var(--doc-line);
+				color: var(--doc-muted);
+			}
+
+			.resume-doc .doc-stats {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em 1.6em;
+				margin-top: 0.9em;
+				padding: 0.5em 0.85em;
+				border: 1px solid var(--doc-line);
+				border-radius: 6px;
+				font-family: var(--doc-mono);
+				font-size: 0.76em;
+				color: var(--doc-muted);
+			}
+
+			.resume-doc .doc-stats b {
+				color: var(--doc-accent);
+				font-weight: 700;
+			}
+
+			.resume-doc .doc-sec {
+				padding: 1.15em 0 0.3em;
+				border-top: 1px dashed var(--doc-line);
+			}
+
+			.resume-doc .doc-sec h2 {
+				display: flex;
+				align-items: baseline;
+				gap: 0.55em;
+				margin: 0 0 0.7em;
+				padding-bottom: 0.3em;
+				border-bottom: 1px solid rgba(35, 55, 255, 0.28);
+				font-size: 1.08em;
+				font-weight: 700;
+				color: var(--doc-ink);
+				text-align: left;
+			}
+
+			.resume-doc .doc-num {
+				font-family: var(--doc-mono);
+				font-size: 0.85em;
+				font-weight: 600;
+				color: var(--doc-accent);
+			}
+
+			.resume-doc .doc-entry + .doc-entry {
+				margin-top: 1em;
+			}
+
+			.resume-doc .doc-entry-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 0.15em 0.7em;
+			}
+
+			.resume-doc .doc-entry-head h3 {
+				margin: 0;
+				font-size: 1em;
+				font-weight: 700;
+				line-height: 1.5;
+			}
+
+			.resume-doc .doc-role {
+				font-size: 0.85em;
+				font-weight: 600;
+				color: var(--doc-accent);
+			}
+
+			.resume-doc .doc-time {
+				margin-left: auto;
+				font-family: var(--doc-mono);
+				font-size: 0.8em;
+				color: var(--doc-muted);
+				white-space: nowrap;
+			}
+
+			.resume-doc .doc-summary {
+				margin: 0.3em 0 0;
+				font-size: 0.86em;
+				color: var(--doc-muted);
+			}
+
+			.resume-doc .doc-tech {
+				margin: 0.35em 0 0;
+				font-family: var(--doc-mono);
+				font-size: 0.78em;
+				color: var(--doc-muted);
+			}
+
+			.resume-doc .doc-tech b {
+				color: var(--doc-ink);
+				font-weight: 600;
+				margin-right: 0.6em;
+			}
+
+			.resume-doc .doc-list {
+				margin: 0.35em 0 0;
+				padding-left: 1.25em;
+			}
+
+			.resume-doc .doc-list li {
+				margin: 0.22em 0;
+				font-size: 0.9em;
+				line-height: 1.78;
+				text-align: justify;
+			}
+
+			.resume-doc .doc-list li::marker {
+				color: var(--doc-accent);
+			}
+
+			.resume-doc strong {
+				color: var(--doc-ink);
+				font-weight: 700;
+			}
+
+			.resume-doc .doc-skills {
+				margin: 0.35em 0 0;
+				padding: 0;
+				list-style: none;
+				column-count: 2;
+				column-gap: 2.2rem;
+			}
+
+			.resume-doc .doc-skills li {
+				position: relative;
+				padding-left: 1.1em;
+				margin-bottom: 0.4em;
+				font-size: 0.88em;
+				line-height: 1.7;
+				break-inside: avoid;
+			}
+
+			.resume-doc .doc-skills li::before {
+				content: '—';
+				position: absolute;
+				left: 0;
+				color: var(--doc-accent);
+			}
+
+			@media (max-width: 960px) {
+				.resume-doc .doc-skills {
+					column-count: 1;
+				}
+			}
+
+			@media (max-width: 640px) {
+				.resume-doc {
+					padding: 1.4em 1.1em 1.5em;
+				}
+
+				.resume-doc .doc-time {
+					margin-left: 0;
+					white-space: normal;
+				}
+
+				.resume-doc .doc-list li {
+					text-align: left;
+				}
+
+				.resume-doc .doc-contact {
+					gap: 0.2em 0.5em;
+				}
+
+				.resume-doc .doc-contact > * + *::before {
+					margin-right: 0.5em;
+				}
+			}
+		</style>
 	</body>
 </html>
