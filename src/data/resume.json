@@ -134,8 +134,12 @@
 						"2026 indiePlay China「最佳创新奖」（CiGA 主办，700+ 作品报名）、BABAUMUT 2026 ACG 创作大赛游戏组「最佳创意奖」；Taipei Game Show 2027 Indie Game Award 最佳剧情 / 最佳社会影响力入围、Indie X 2026「Games for a Better World」提名。"
 					],
 					[
-						"影响力与负责内容",
-						"被前 SIE 全球工作室总裁吉田修平选为 WePlay Expo 2026 全场个人最佳（\"My game of the show\"），4Gamer / GameVu 等海外媒体专题报道；以多窗口的震动、缩放、错位乃至失控作为情绪演出语言（Unity / C#），负责演出系统与 Excel 剧情配表管线、全流程调试；从 21 天 GameJam 原型（TapTap 聚光灯 2025，评分 9.7）迭代到 Steam 商店页与试玩版（AppID 1602890）。"
+						"影响力",
+						"被前 SIE 全球工作室总裁吉田修平选为 WePlay Expo 2026 全场个人最佳（\"My game of the show\"），4Gamer / GameVu 等海外媒体专题报道。"
+					],
+					[
+						"负责内容",
+						"搭起全套 AI 管线（把 AI 生成的内容接进游戏生产流程）；负责剧情功能与多窗口演出功能（Unity / C#），并持续迭代配表 / 调试等工具流；以多窗口的震动、缩放、错位乃至失控作为情绪演出语言；从 21 天 GameJam 原型（TapTap 聚光灯 2025，评分 9.7）迭代到 Steam 商店页与试玩版（AppID 1602890）。"
 					]
 				]
 			},
