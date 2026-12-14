@@ -7,8 +7,10 @@ import resume from '../data/resume.json';
 
 const { header, education, strengths, works, projects, skills, extras } = resume;
 
-// 博客是公开页面：手机号 / 邮箱不外露（完整联系方式保留在 PDF 版简历里）
+// 博客是公开页面：手机号 / 邮箱不外露（完整联系方式只出现在投递用的 PDF 里）
 const contact = header.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c));
+const city = contact[0];
+const meta = contact.slice(1);
 ---
 
 <!doctype html>
@@ -22,315 +24,399 @@ const contact = header.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c
 	<body>
 		<Header />
 		<main>
-			<section class="hero">
-				<p class="eyebrow">简历</p>
-				<h1>{header.name}</h1>
-				<p class="role">{header.title}</p>
-				<ul class="meta">
-					{contact.map((c) => <li>{c}</li>)}
-				</ul>
-				<div class="actions">
-					<a class="btn primary" href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">
-						GitHub
-					</a>
-				</div>
-			</section>
+			<article class="paper">
+				<header class="doc-head">
+					<h1 class="name">{header.name}</h1>
+					<p class="position">{header.title}</p>
 
-			<section class="card">
-				<h2>{strengths.section}</h2>
-				{
-					strengths.items.map(([label, text]) => (
-						<p class="b">
-							<b>{label}：</b>
-							{text}
-						</p>
-					))
-				}
-			</section>
+					<p class="contact">
+						<span>{city}</span>
+						{meta.map((m) => <span>{m}</span>)}
+						<a href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">GitHub</a>
+					</p>
 
-			<section class="card">
-				<h2>{works.section}</h2>
-				{
-					works.entries.map((e) => (
-						<article class="item">
-							<div class="row">
-								<h3>
-									{e.company} · {e.role}
-								</h3>
-								<span class="date">{e.date}</span>
-							</div>
-							<p class="sub">{e.sub}</p>
-							{e.items.map(([label, text]) => (
-								<p class="b">
-									{label && <b>{label}：</b>}
+					<div class="chips">
+						<span class="chip">智能科学与技术 · 本科</span>
+						<span class="chip">2025 届</span>
+						<span class="chip">现居上海</span>
+					</div>
+
+					<div class="stats">
+						<span><b>{works.entries.length}</b> 段工作经历</span>
+						<span><b>{projects.entries.length}</b> 个项目 / 开源作品</span>
+						<span><b>3</b> 类 AI 落地：Agent · VLM · 大模型</span>
+					</div>
+				</header>
+
+				<section class="sec">
+					<h2><span class="num">01.</span>{strengths.section}</h2>
+					<ul class="list">
+						{
+							strengths.items.map(([label, text]) => (
+								<li>
+									<strong>{label}：</strong>
 									{text}
-								</p>
-							))}
-						</article>
-					))
-				}
-			</section>
+								</li>
+							))
+						}
+					</ul>
+				</section>
 
-			<section class="card">
-				<h2>{projects.section}</h2>
-				{
-					projects.entries.map((e) => (
-						<article class="item">
-							<div class="row">
-								<h3>{e.name}</h3>
-								<span class="date">{e.meta}</span>
+				<section class="sec">
+					<h2><span class="num">02.</span>{works.section}</h2>
+					{
+						works.entries.map((e) => (
+							<div class="entry">
+								<div class="entry-head">
+									<h3>{e.company}</h3>
+									<span class="role">{e.role}</span>
+									<span class="time">{e.date}</span>
+								</div>
+								<p class="summary">{e.sub}</p>
+								<ul class="list">
+									{e.items.map(([label, text]) => (
+										<li>
+											{label && <strong>{label}：</strong>}
+											{text}
+										</li>
+									))}
+								</ul>
 							</div>
-							{e.tech && <p class="tech">{e.tech}</p>}
-							{e.items.map(([label, text]) => (
-								<p class="b">
-									{label && <b>{label}：</b>}
+						))
+					}
+				</section>
+
+				<section class="sec">
+					<h2><span class="num">03.</span>{projects.section}</h2>
+					{
+						projects.entries.map((e) => (
+							<div class="entry">
+								<div class="entry-head">
+									<h3>{e.name}</h3>
+									<span class="time">{e.meta}</span>
+								</div>
+								{e.tech && (
+									<p class="tech">
+										<b>技术栈</b>
+										{e.tech}
+									</p>
+								)}
+								<ul class="list">
+									{e.items.map(([label, text]) => (
+										<li>
+											{label && <strong>{label}：</strong>}
+											{text}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</section>
+
+				<section class="sec">
+					<h2><span class="num">04.</span>{skills.section}</h2>
+					<ul class="skills">
+						{
+							skills.items.map(([label, text]) => (
+								<li>
+									<strong>{label}：</strong>
 									{text}
-								</p>
-							))}
-						</article>
-					))
-				}
-			</section>
+								</li>
+							))
+						}
+					</ul>
+				</section>
 
-			<section class="card">
-				<h2>{skills.section}</h2>
-				{
-					skills.items.map(([label, text]) => (
-						<p class="b">
-							<b>{label}：</b>
-							{text}
-						</p>
-					))
-				}
-			</section>
+				<section class="sec">
+					<h2><span class="num">05.</span>{education.section}</h2>
+					<div class="entry">
+						<div class="entry-head">
+							<h3>{education.title}</h3>
+							<span class="time">{education.date}</span>
+						</div>
+						<p class="summary">{education.sub}</p>
+					</div>
+				</section>
 
-			<section class="card">
-				<h2>{education.section}</h2>
-				<div class="row">
-					<h3>{education.title}</h3>
-					<span class="date">{education.date}</span>
-				</div>
-				<p class="sub">{education.sub}</p>
-			</section>
-
-			<section class="card">
-				<h2>{extras.section}</h2>
-				{
-					extras.items.map(([label, text]) => (
-						<p class="b">
-							{label && <b>{label}：</b>}
-							{text}
-						</p>
-					))
-				}
-			</section>
+				<section class="sec">
+					<h2><span class="num">06.</span>{extras.section}</h2>
+					<ul class="list">
+						{
+							extras.items.map(([label, text]) => (
+								<li>
+									{label && <strong>{label}：</strong>}
+									{text}
+								</li>
+							))
+						}
+					</ul>
+				</section>
+			</article>
 		</main>
 		<Footer />
 
 		<style>
 			main {
-				width: min(880px, 100% - 2em);
-				margin: 2em auto 4em;
-				display: flex;
-				flex-direction: column;
-				gap: 1.1em;
-				font-size: clamp(14px, 0.35vw + 12.6px, 16px);
+				width: min(920px, 100% - 2em);
+				margin: 1.6em auto 3.5em;
+			}
+
+			/* 纸面：比站内玻璃更实，保证长文可读 */
+			.paper {
+				--ink: #1c1a17;
+				--accent: #2337ff;
+				--muted: #5c574d;
+				--line: rgba(28, 26, 23, 0.12);
+				--mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans SC', monospace;
+
+				padding: 2.6em 2.6em 2.2em;
+				border-radius: 20px;
+				background: rgba(255, 255, 255, 0.78);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
+				border: var(--glass-border);
+				box-shadow: var(--glass-shadow);
+				color: var(--ink);
+				font-size: clamp(13.5px, 0.3vw + 12.6px, 15px);
 				line-height: 1.75;
 			}
 
-			/* ── Hero ── */
-			.hero {
-				position: relative;
-				padding: 1.8em 1.6em;
-				border-radius: 20px;
-				background: var(--glass-bg);
-				-webkit-backdrop-filter: var(--glass-blur);
-				backdrop-filter: var(--glass-blur);
-				border: var(--glass-border);
-				box-shadow: var(--glass-shadow);
+			/* ── 抬头 ── */
+			.doc-head {
+				padding-bottom: 1.1em;
+				border-bottom: 1px solid var(--line);
 			}
 
-			.eyebrow {
-				margin: 0 0 0.2em;
-				font-size: 0.85em;
-				letter-spacing: 0.3em;
-				text-transform: uppercase;
-				color: var(--accent, #2337ff);
-				opacity: 0.75;
-			}
-
-			.hero h1 {
+			.name {
 				margin: 0;
-				font-size: clamp(1.8em, 4vw + 1em, 2.6em);
-				letter-spacing: 0.08em;
+				font-size: clamp(1.7rem, 2.4vw + 1rem, 2.15rem);
+				font-weight: 700;
+				line-height: 1.2;
+				letter-spacing: 0.04em;
 			}
 
-			.role {
-				margin: 0.35em 0 0;
-				font-weight: 600;
-				color: var(--accent, #2337ff);
-			}
-
-			.meta {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5em 1.1em;
-				margin: 0.9em 0 0;
-				padding: 0;
-				list-style: none;
-				font-size: 0.92em;
-				opacity: 0.85;
-			}
-
-			.meta li:not(:last-child)::after {
-				content: '·';
-				margin-left: 1.1em;
-				opacity: 0.4;
-			}
-
-			.actions {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.6em;
-				margin-top: 1.2em;
-			}
-
-			.btn {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.4em;
-				padding: 0.45em 1.1em;
-				border-radius: 999px;
-				font-size: 0.9em;
-				font-weight: 600;
-				text-decoration: none;
-				color: inherit;
-				background: rgba(0, 0, 0, 0.04);
-				border: 1px solid transparent;
-				transition:
-					background 0.25s ease,
-					border-color 0.25s ease,
-					color 0.25s ease;
-			}
-
-			.btn:hover {
-				background: rgba(35, 55, 255, 0.1);
-				border-color: rgba(35, 55, 255, 0.35);
-				color: var(--accent, #2337ff);
-			}
-
-			.btn.primary {
-				background: linear-gradient(135deg, #2337ff, #ff5d8f);
-				color: #fff;
-			}
-
-			.btn.primary:hover {
-				filter: brightness(1.06);
-				color: #fff;
-			}
-
-			/* ── 卡片 ── */
-			.card {
-				padding: 1.3em 1.5em 1.5em;
-				border-radius: 20px;
-				background: var(--glass-bg);
-				-webkit-backdrop-filter: var(--glass-blur);
-				backdrop-filter: var(--glass-blur);
-				border: var(--glass-border);
-				box-shadow: var(--glass-shadow);
-			}
-
-			.card h2 {
-				display: flex;
-				align-items: center;
-				gap: 0.6em;
-				margin: 0 0 0.7em;
-				font-size: 1.05em;
-				letter-spacing: 0.12em;
-				color: var(--accent, #2337ff);
-			}
-
-			.card h2::before {
-				content: '';
-				width: 4px;
-				height: 1em;
-				border-radius: 2px;
-				background: linear-gradient(180deg, #2337ff, #ff5d8f);
-			}
-
-			.item + .item {
-				margin-top: 1.15em;
-				padding-top: 1.15em;
-				border-top: 1px dashed rgba(0, 0, 0, 0.08);
-			}
-
-			.row {
-				display: flex;
-				align-items: baseline;
-				justify-content: space-between;
-				gap: 1em;
-			}
-
-			.row h3 {
-				margin: 0;
-				font-size: 1em;
-				line-height: 1.5;
-			}
-
-			.date {
-				flex-shrink: 0;
-				font-size: 0.85em;
-				font-weight: 600;
-				opacity: 0.6;
-				white-space: nowrap;
-			}
-
-			.sub,
-			.tech {
+			.position {
 				margin: 0.3em 0 0;
-				font-size: 0.9em;
-				opacity: 0.72;
+				font-size: 1rem;
+				font-weight: 600;
+				color: var(--accent);
 			}
 
-			.b {
-				margin: 0.45em 0 0;
-				text-align: justify;
+			.contact {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.25em 0.9em;
+				margin: 0.75em 0 0;
+				font-size: 0.84rem;
+				color: var(--muted);
 			}
 
-			.b b {
+			.contact > * + *::before {
+				content: '|';
+				margin-right: 0.9em;
+				color: var(--line);
+			}
+
+			.contact a {
+				color: var(--muted);
+				text-decoration: none;
+				border-bottom: 1px dotted currentColor;
+			}
+
+			.contact a:hover {
+				color: var(--accent);
+			}
+
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em;
+				margin-top: 0.8em;
+			}
+
+			.chip {
+				font-family: var(--mono);
+				font-size: 0.72rem;
+				line-height: 1.5;
+				padding: 1px 7px;
+				border-radius: 4px;
+				border: 1px solid var(--line);
+				color: var(--muted);
+			}
+
+			.stats {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em 1.6em;
+				margin-top: 0.9em;
+				padding: 0.5em 0.85em;
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				font-family: var(--mono);
+				font-size: 0.76rem;
+				color: var(--muted);
+			}
+
+			.stats b {
+				color: var(--accent);
 				font-weight: 700;
 			}
 
-			@media (max-width: 640px) {
-				main {
-					margin-top: 1.2em;
-				}
+			/* ── 章节 ── */
+			.sec {
+				padding: 1.15em 0 0.3em;
+				border-top: 1px dashed var(--line);
+			}
 
-				.hero {
-					padding: 1.4em 1.2em;
-				}
+			.sec:first-of-type {
+				border-top: 0;
+			}
 
-				.card {
-					padding: 1.1em 1.1em 1.2em;
-				}
+			.sec h2 {
+				display: flex;
+				align-items: baseline;
+				gap: 0.55em;
+				margin: 0 0 0.7em;
+				padding-bottom: 0.3em;
+				border-bottom: 1px solid rgba(35, 55, 255, 0.28);
+				font-size: 1.08rem;
+				font-weight: 700;
+			}
 
-				.row {
-					flex-direction: column;
-					gap: 0.1em;
-				}
+			.num {
+				font-family: var(--mono);
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: var(--accent);
+			}
 
-				.date {
-					white-space: normal;
-				}
+			/* ── 条目 ── */
+			.entry + .entry {
+				margin-top: 1em;
+			}
 
-				.b {
-					text-align: left;
+			.entry-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 0.15em 0.7em;
+			}
+
+			.entry-head h3 {
+				margin: 0;
+				font-size: 1rem;
+				font-weight: 700;
+				line-height: 1.5;
+			}
+
+			.role {
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: var(--accent);
+			}
+
+			.time {
+				margin-left: auto;
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				color: var(--muted);
+				white-space: nowrap;
+			}
+
+			.summary {
+				margin: 0.3em 0 0;
+				font-size: 0.86rem;
+				color: var(--muted);
+			}
+
+			.tech {
+				margin: 0.35em 0 0;
+				font-family: var(--mono);
+				font-size: 0.78rem;
+				color: var(--muted);
+			}
+
+			.tech b {
+				color: var(--ink);
+				font-weight: 600;
+				margin-right: 0.6em;
+			}
+
+			/* ── 列表 ── */
+			.list {
+				margin: 0.35em 0 0;
+				padding-left: 1.25em;
+			}
+
+			.list li {
+				margin: 0.22em 0;
+				font-size: 0.9rem;
+				line-height: 1.78;
+				text-align: justify;
+			}
+
+			.list li::marker {
+				color: var(--accent);
+			}
+
+			.paper strong {
+				color: var(--ink);
+				font-weight: 700;
+			}
+
+			/* ── 两栏技能 ── */
+			.skills {
+				margin: 0.35em 0 0;
+				padding: 0;
+				list-style: none;
+				column-count: 2;
+				column-gap: 2.75rem;
+			}
+
+			.skills li {
+				position: relative;
+				padding-left: 1.1em;
+				margin-bottom: 0.4em;
+				font-size: 0.88rem;
+				line-height: 1.7;
+				break-inside: avoid;
+			}
+
+			.skills li::before {
+				content: '—';
+				position: absolute;
+				left: 0;
+				color: var(--accent);
+			}
+
+			@media (max-width: 960px) {
+				.skills {
+					column-count: 1;
 				}
 			}
 
-			@media (prefers-reduced-motion: reduce) {
-				.btn {
-					transition: none;
+			@media (max-width: 640px) {
+				.paper {
+					padding: 1.5em 1.15em 1.6em;
+				}
+
+				.time {
+					margin-left: 0;
+					white-space: normal;
+				}
+
+				.list li {
+					text-align: left;
+				}
+
+				.contact {
+					gap: 0.2em 0.5em;
+				}
+
+				.contact > * + *::before {
+					margin-right: 0.5em;
 				}
 			}
 		</style>
