@@ -7,9 +7,6 @@ import resume from '../data/resume.json';
 
 const { header, education, strengths, works, projects, skills, extras } = resume;
 
-// PDF 版（public/resume.pdf），方便直接投递
-const pdfHref = '/resume.pdf';
-
 // 博客是公开页面：手机号 / 邮箱不外露（完整联系方式保留在 PDF 版简历里）
 const contact = header.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c));
 ---
@@ -33,8 +30,7 @@ const contact = header.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c
 					{contact.map((c) => <li>{c}</li>)}
 				</ul>
 				<div class="actions">
-					<a class="btn primary" href={pdfHref} download>下载 PDF</a>
-					<a class="btn" href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">
+					<a class="btn primary" href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">
 						GitHub
 					</a>
 				</div>
