@@ -991,5 +991,20 @@ const stack = [
 				}
 			}
 		</style>
-	</body>
+			<script is:inline>
+			// 字体（霞鹜文楷 CDN）加载后上方内容会重新排版，
+			// 带 #resume 进来时等字体就绪再对齐一次，避免落在简历上方空白处
+			window.addEventListener('load', () => {
+				if (location.hash !== '#resume') return;
+				const el = document.getElementById('resume');
+				if (!el) return;
+				const align = () => el.scrollIntoView();
+				if (document.fonts && document.fonts.ready) {
+					document.fonts.ready.then(align);
+				} else {
+					align();
+				}
+			});
+		</script>
+</body>
 </html>
