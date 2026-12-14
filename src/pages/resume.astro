@@ -9,6 +9,9 @@ const { header, education, strengths, works, projects, skills, extras } = resume
 
 // PDF 版（public/resume.pdf），方便直接投递
 const pdfHref = '/resume.pdf';
+
+// 博客是公开页面：手机号 / 邮箱不外露（完整联系方式保留在 PDF 版简历里）
+const contact = header.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c));
 ---
 
 <!doctype html>
@@ -27,7 +30,7 @@ const pdfHref = '/resume.pdf';
 				<h1>{header.name}</h1>
 				<p class="role">{header.title}</p>
 				<ul class="meta">
-					{header.contact.map((c) => <li>{c}</li>)}
+					{contact.map((c) => <li>{c}</li>)}
 				</ul>
 				<div class="actions">
 					<a class="btn primary" href={pdfHref} download>下载 PDF</a>
