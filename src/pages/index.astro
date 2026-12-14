@@ -152,6 +152,8 @@ const typeLines = [
 
 		<style>
 			main {
+				--sky: #66ccff;
+				--sky-deep: #2b8bd0;
 				width: min(1080px, 100% - 4em);
 				background: transparent;
 				backdrop-filter: none;
@@ -167,18 +169,55 @@ const typeLines = [
 
 			/* —— Hero —— */
 			.hero {
+				position: relative;
+				isolation: isolate;
 				text-align: center;
-				padding: 2.5em 1.8em;
-				background: rgba(255, 255, 255, 0.55);
-				backdrop-filter: blur(18px) saturate(180%);
-				-webkit-backdrop-filter: blur(18px) saturate(180%);
-				border: 1px solid rgba(255, 255, 255, 0.45);
-				border-radius: 18px;
-				box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+				padding: 3em 1.6em 2.4em;
+				background: none;
+				border: 0;
+				box-shadow: none;
+				backdrop-filter: none;
+				-webkit-backdrop-filter: none;
 			}
+			/* 去掉白卡片后，用一层很淡的径向光把文字托起来，保留背景的存在感 */
+			.hero::before {
+				content: '';
+				position: absolute;
+				inset: -1.2em -2.4em -1.6em;
+				z-index: -1;
+				pointer-events: none;
+				background: radial-gradient(
+					ellipse 64% 62% at 50% 46%,
+					rgba(255, 255, 255, 0.92) 0%,
+					rgba(255, 255, 255, 0.68) 46%,
+					rgba(255, 255, 255, 0) 82%
+				);
+			}
+			@keyframes rise {
+				from {
+					opacity: 0;
+					transform: translateY(12px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
+			}
+			.hero > * {
+				animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+			}
+			.hero > *:nth-child(1) { animation-delay: 0.04s; }
+			.hero > *:nth-child(2) { animation-delay: 0.1s; }
+			.hero > *:nth-child(3) { animation-delay: 0.16s; }
+			.hero > *:nth-child(4) { animation-delay: 0.22s; }
+			.hero > *:nth-child(5) { animation-delay: 0.28s; }
+			.hero > *:nth-child(6) { animation-delay: 0.34s; }
+			.hero > *:nth-child(7) { animation-delay: 0.4s; }
+			.hero > *:nth-child(8) { animation-delay: 0.46s; }
 			.typewriter {
-				font-size: clamp(1em, 1.5vw + 0.7em, 1.25em);
-				color: #ff7a45;
+				font-size: clamp(0.95em, 1.2vw + 0.75em, 1.12em);
+				color: var(--sky-deep);
+				letter-spacing: 0.02em;
 				margin: 0 0 1em;
 				min-height: 1.5em;
 				font-weight: 500;
@@ -186,7 +225,7 @@ const typeLines = [
 			.cursor {
 				display: inline-block;
 				margin-left: 1px;
-				color: #ff7a45;
+				color: var(--sky-deep);
 				animation: blink 1s step-end infinite;
 			}
 			@keyframes blink {
@@ -214,17 +253,18 @@ const typeLines = [
 				}
 			}
 			.name {
-				font-size: clamp(1.8em, 4vw + 1em, 2.8em);
-				margin: 0.2em 0 0;
+				font-size: clamp(2.3em, 5.6vw + 0.6em, 4.1em);
+				line-height: 1.06;
+				margin: 0.18em 0 0.05em;
 				font-weight: 800;
-				letter-spacing: 0.02em;
+				letter-spacing: -0.015em;
 				color: rgb(var(--gray-dark));
 			}
 			.romaji {
-				margin: 0.1em 0 1em;
-				color: rgb(var(--gray));
-				font-size: 1em;
-				letter-spacing: 0.1em;
+				margin: 0.1em 0 1.1em;
+				color: var(--sky-deep);
+				font-size: 0.86em;
+				letter-spacing: 0.2em;
 			}
 			.pills {
 				display: flex;
@@ -235,13 +275,12 @@ const typeLines = [
 			}
 			.pill {
 				display: inline-block;
-				padding: 0.35em 1em;
-				background: rgba(255, 255, 255, 0.7);
-				border: 1px solid rgba(255, 255, 255, 0.8);
+				padding: 0.26em 0.9em;
+				background: rgba(255, 255, 255, 0.42);
+				border: 1px solid rgba(15, 18, 25, 0.09);
 				border-radius: 999px;
-				font-size: 0.88em;
+				font-size: 0.82em;
 				color: rgb(var(--gray-dark));
-				box-shadow: 0 2px 6px rgba(31, 38, 135, 0.06);
 			}
 			.callout {
 				display: inline-block;
@@ -286,18 +325,18 @@ const typeLines = [
 				transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 			}
 			.btn.primary {
-				background: linear-gradient(135deg, #4a8c5e, #3a7050);
-				color: white;
-				box-shadow: 0 4px 12px rgba(58, 112, 80, 0.3);
+				background: #1b2233;
+				color: #fff;
+				box-shadow: 0 6px 18px rgba(27, 34, 51, 0.22);
 			}
 			.btn.primary:hover {
 				transform: translateY(-2px);
-				box-shadow: 0 6px 18px rgba(58, 112, 80, 0.4);
+				box-shadow: 0 10px 24px rgba(35, 55, 255, 0.28), 0 0 0 1px var(--sky);
 			}
 			.btn.ghost {
-				background: rgba(255, 255, 255, 0.55);
+				background: rgba(255, 255, 255, 0.42);
 				color: rgb(var(--gray-dark));
-				border: 1.5px solid rgba(184, 84, 30, 0.25);
+				border: 1.5px solid rgba(15, 18, 25, 0.16);
 			}
 			.btn.ghost:hover {
 				background: rgba(255, 255, 255, 0.85);
@@ -327,13 +366,15 @@ const typeLines = [
 
 			/* —— 最近文章 —— */
 			.recent {
-				padding: 1.8em 1.6em;
-				background: rgba(255, 255, 255, 0.5);
-				backdrop-filter: blur(16px) saturate(170%);
-				-webkit-backdrop-filter: blur(16px) saturate(170%);
-				border: 1px solid rgba(255, 255, 255, 0.45);
-				border-radius: 18px;
-				box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
+				padding: 0;
+				background: transparent;
+				border: 0;
+				box-shadow: none;
+			}
+			.recent > header {
+				margin-bottom: 1.1em;
+				padding-bottom: 0.5em;
+				border-bottom: 1px solid rgba(15, 18, 25, 0.1);
 			}
 			.post-cards {
 				list-style: none;
@@ -347,21 +388,26 @@ const typeLines = [
 			}
 			.post-cards a {
 				display: block;
-				padding: 1em 1.2em;
-				background: rgba(255, 255, 255, 0.4);
-				border: 1px solid rgba(255, 255, 255, 0.45);
-				border-radius: 12px;
+				height: 100%;
+				padding: 1.05em 1.2em;
+				background: rgba(255, 255, 255, 0.78);
+				border: 1px solid rgba(255, 255, 255, 0.9);
+				border-radius: 14px;
 				text-decoration: none;
 				color: rgb(var(--gray-dark));
-				transition: background 0.15s ease, transform 0.15s ease;
+				box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+				transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 			}
 			.post-cards a:hover {
-				background: rgba(255, 255, 255, 0.7);
-				transform: translateX(4px);
+				background: rgba(255, 255, 255, 0.95);
+				border-color: rgba(102, 204, 255, 0.75);
+				transform: translateY(-3px);
+				box-shadow: 0 12px 26px rgba(16, 24, 40, 0.1);
 			}
 			.post-cards .meta {
 				margin: 0;
-				font-size: 0.8em;
+				font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+				font-size: 0.76em;
 				color: rgb(var(--gray));
 				display: flex;
 				gap: 0.4em;
@@ -371,7 +417,7 @@ const typeLines = [
 				opacity: 0.5;
 			}
 			.post-cards .category {
-				color: var(--accent);
+				color: var(--sky-deep);
 				font-weight: 600;
 			}
 			.post-cards h3 {
@@ -394,16 +440,41 @@ const typeLines = [
 				flex-wrap: wrap;
 				gap: 0.4em;
 			}
+			.post-cards .tags {
+				gap: 0 0.55em;
+			}
 			.post-cards .tag {
-				display: inline-block;
-				padding: 0.1em 0.6em;
-				background: rgba(255, 200, 100, 0.18);
-				border: 1px solid rgba(255, 180, 80, 0.3);
-				border-radius: 999px;
-				font-size: 0.78em;
-				color: #b8860b;
+				display: inline;
+				padding: 0;
+				background: none;
+				border: 0;
+				border-radius: 0;
+				font-size: 0.76em;
+				font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+				color: #7f8ea3;
+			}
+			.post-cards .tag + .tag::before {
+				content: '/';
+				margin-right: 0.55em;
+				color: #c2ccd8;
 			}
 
+			.post-cards li {
+				animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+			}
+			.post-cards li:nth-child(1) { animation-delay: 0.1s; }
+			.post-cards li:nth-child(2) { animation-delay: 0.16s; }
+			.post-cards li:nth-child(3) { animation-delay: 0.22s; }
+			.post-cards li:nth-child(4) { animation-delay: 0.28s; }
+			.post-cards li:nth-child(5) { animation-delay: 0.34s; }
+			.post-cards li:nth-child(6) { animation-delay: 0.4s; }
+
+			@media (prefers-reduced-motion: reduce) {
+				.hero > *,
+				.post-cards li {
+					animation: none;
+				}
+			}
 			/* —— Now —— */
 			.now {
 				padding: 1.8em 1.6em;
