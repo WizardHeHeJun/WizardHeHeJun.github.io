@@ -1,0 +1,339 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import resume from '../data/resume.json';
+
+const { header, education, strengths, works, projects, skills, extras } = resume;
+
+// PDF 版（public/resume.pdf），方便直接投递
+const pdfHref = '/resume.pdf';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={`简历 · ${SITE_TITLE}`}
+			description="姚玮烨的简历：AI 应用开发、Agent 与 MCP 工程化、大模型评测与蒸馏"
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<p class="eyebrow">简历</p>
+				<h1>{header.name}</h1>
+				<p class="role">{header.title}</p>
+				<ul class="meta">
+					{header.contact.map((c) => <li>{c}</li>)}
+				</ul>
+				<div class="actions">
+					<a class="btn primary" href={pdfHref} download>下载 PDF</a>
+					<a class="btn" href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">
+						GitHub
+					</a>
+				</div>
+			</section>
+
+			<section class="card">
+				<h2>{strengths.section}</h2>
+				{
+					strengths.items.map(([label, text]) => (
+						<p class="b">
+							<b>{label}：</b>
+							{text}
+						</p>
+					))
+				}
+			</section>
+
+			<section class="card">
+				<h2>{works.section}</h2>
+				{
+					works.entries.map((e) => (
+						<article class="item">
+							<div class="row">
+								<h3>
+									{e.company} · {e.role}
+								</h3>
+								<span class="date">{e.date}</span>
+							</div>
+							<p class="sub">{e.sub}</p>
+							{e.items.map(([label, text]) => (
+								<p class="b">
+									{label && <b>{label}：</b>}
+									{text}
+								</p>
+							))}
+						</article>
+					))
+				}
+			</section>
+
+			<section class="card">
+				<h2>{projects.section}</h2>
+				{
+					projects.entries.map((e) => (
+						<article class="item">
+							<div class="row">
+								<h3>{e.name}</h3>
+								<span class="date">{e.meta}</span>
+							</div>
+							{e.tech && <p class="tech">{e.tech}</p>}
+							{e.items.map(([label, text]) => (
+								<p class="b">
+									{label && <b>{label}：</b>}
+									{text}
+								</p>
+							))}
+						</article>
+					))
+				}
+			</section>
+
+			<section class="card">
+				<h2>{skills.section}</h2>
+				{
+					skills.items.map(([label, text]) => (
+						<p class="b">
+							<b>{label}：</b>
+							{text}
+						</p>
+					))
+				}
+			</section>
+
+			<section class="card">
+				<h2>{education.section}</h2>
+				<div class="row">
+					<h3>{education.title}</h3>
+					<span class="date">{education.date}</span>
+				</div>
+				<p class="sub">{education.sub}</p>
+			</section>
+
+			<section class="card">
+				<h2>{extras.section}</h2>
+				{
+					extras.items.map(([label, text]) => (
+						<p class="b">
+							{label && <b>{label}：</b>}
+							{text}
+						</p>
+					))
+				}
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			main {
+				width: min(880px, 100% - 2em);
+				margin: 2em auto 4em;
+				display: flex;
+				flex-direction: column;
+				gap: 1.1em;
+				font-size: clamp(14px, 0.35vw + 12.6px, 16px);
+				line-height: 1.75;
+			}
+
+			/* ── Hero ── */
+			.hero {
+				position: relative;
+				padding: 1.8em 1.6em;
+				border-radius: 20px;
+				background: var(--glass-bg);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
+				border: var(--glass-border);
+				box-shadow: var(--glass-shadow);
+			}
+
+			.eyebrow {
+				margin: 0 0 0.2em;
+				font-size: 0.85em;
+				letter-spacing: 0.3em;
+				text-transform: uppercase;
+				color: var(--accent, #2337ff);
+				opacity: 0.75;
+			}
+
+			.hero h1 {
+				margin: 0;
+				font-size: clamp(1.8em, 4vw + 1em, 2.6em);
+				letter-spacing: 0.08em;
+			}
+
+			.role {
+				margin: 0.35em 0 0;
+				font-weight: 600;
+				color: var(--accent, #2337ff);
+			}
+
+			.meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5em 1.1em;
+				margin: 0.9em 0 0;
+				padding: 0;
+				list-style: none;
+				font-size: 0.92em;
+				opacity: 0.85;
+			}
+
+			.meta li:not(:last-child)::after {
+				content: '·';
+				margin-left: 1.1em;
+				opacity: 0.4;
+			}
+
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6em;
+				margin-top: 1.2em;
+			}
+
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4em;
+				padding: 0.45em 1.1em;
+				border-radius: 999px;
+				font-size: 0.9em;
+				font-weight: 600;
+				text-decoration: none;
+				color: inherit;
+				background: rgba(0, 0, 0, 0.04);
+				border: 1px solid transparent;
+				transition:
+					background 0.25s ease,
+					border-color 0.25s ease,
+					color 0.25s ease;
+			}
+
+			.btn:hover {
+				background: rgba(35, 55, 255, 0.1);
+				border-color: rgba(35, 55, 255, 0.35);
+				color: var(--accent, #2337ff);
+			}
+
+			.btn.primary {
+				background: linear-gradient(135deg, #2337ff, #ff5d8f);
+				color: #fff;
+			}
+
+			.btn.primary:hover {
+				filter: brightness(1.06);
+				color: #fff;
+			}
+
+			/* ── 卡片 ── */
+			.card {
+				padding: 1.3em 1.5em 1.5em;
+				border-radius: 20px;
+				background: var(--glass-bg);
+				-webkit-backdrop-filter: var(--glass-blur);
+				backdrop-filter: var(--glass-blur);
+				border: var(--glass-border);
+				box-shadow: var(--glass-shadow);
+			}
+
+			.card h2 {
+				display: flex;
+				align-items: center;
+				gap: 0.6em;
+				margin: 0 0 0.7em;
+				font-size: 1.05em;
+				letter-spacing: 0.12em;
+				color: var(--accent, #2337ff);
+			}
+
+			.card h2::before {
+				content: '';
+				width: 4px;
+				height: 1em;
+				border-radius: 2px;
+				background: linear-gradient(180deg, #2337ff, #ff5d8f);
+			}
+
+			.item + .item {
+				margin-top: 1.15em;
+				padding-top: 1.15em;
+				border-top: 1px dashed rgba(0, 0, 0, 0.08);
+			}
+
+			.row {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1em;
+			}
+
+			.row h3 {
+				margin: 0;
+				font-size: 1em;
+				line-height: 1.5;
+			}
+
+			.date {
+				flex-shrink: 0;
+				font-size: 0.85em;
+				font-weight: 600;
+				opacity: 0.6;
+				white-space: nowrap;
+			}
+
+			.sub,
+			.tech {
+				margin: 0.3em 0 0;
+				font-size: 0.9em;
+				opacity: 0.72;
+			}
+
+			.b {
+				margin: 0.45em 0 0;
+				text-align: justify;
+			}
+
+			.b b {
+				font-weight: 700;
+			}
+
+			@media (max-width: 640px) {
+				main {
+					margin-top: 1.2em;
+				}
+
+				.hero {
+					padding: 1.4em 1.2em;
+				}
+
+				.card {
+					padding: 1.1em 1.1em 1.2em;
+				}
+
+				.row {
+					flex-direction: column;
+					gap: 0.1em;
+				}
+
+				.date {
+					white-space: normal;
+				}
+
+				.b {
+					text-align: left;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.btn {
+					transition: none;
+				}
+			}
+		</style>
+	</body>
+</html>

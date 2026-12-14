@@ -1,0 +1,235 @@
+{
+	"header": {
+		"name": "姚玮烨",
+		"title": "AI 应用开发工程师 / Agent 开发工程师",
+		"contact": [
+			"上海",
+			"1 年工作经验 · AI Agent / 大模型方向",
+			"13195693979",
+			"1617186107@qq.com",
+			"一周内到岗"
+		]
+	},
+	"education": {
+		"section": "教育背景",
+		"title": "淮北师范大学 · 智能科学与技术 · 本科",
+		"date": "2021.09 – 2025.06",
+		"sub": "2024 年全国大学生计算机设计大赛省级二等奖；2024 年全国大学生节能减排社会实践与科技竞赛省级二等奖。"
+	},
+	"strengths": {
+		"section": "核心优势",
+		"items": [
+			[
+				"大模型工程",
+				"预训练语料清洗去重与数据配比、Megatron-LM / DeepSpeed 训练链路实验与稳定性排查（BF16、梯度检查点、FlashAttention），Teacher-Student 蒸馏（logits KD、中间层特征对齐）7B → 1.5B；VLM 视觉判官与多模态自动化评测。"
+			],
+			[
+				"Agent / LLM 应用开发",
+				"独立设计并实现情感引擎驱动的多模态 AI 数字人 Zero——LangGraph 多节点链路、\"LLM 负责内容 + 确定性引擎负责情绪演化\"双路架构、跨会话记忆与人格系统、多通道情感模型训练与表达管线（EmoBank 技能分 0.361），配套约 1.9k 自动化用例与 53 条 Agent 行为 evals；另有开源 Lacuna（半生成式叙事引擎）。"
+			],
+			[
+				"MCP 与 Agent 工程化",
+				"多次从零实现 MCP Server / Client（stdio / Streamable HTTP、Bearer 鉴权、断线恢复、错误码分级、跨仓契约测试），让 Claude Code / Codex 直接驱动 Android 真机与 Web 编辑器；熟悉 Skills / SubAgent / Hooks / Memory，编写多套任务编排、任务编辑与用例质量评分 Agent。"
+			],
+			[
+				"AI 落地与质量工程",
+				"把 LLM 接进 QA 生产流程（飞书 Bug 通报机器人、自然语言建单、AI 用例生成、报错根因分析），并为 AI 系统建设可验证的测试体系——VLM 黑盒视觉判官与自动断言、Agent 行为评测、协议契约测试与安全操控门禁。"
+			],
+			[
+				"工程基础",
+				"Python / TypeScript / C#；PyTorch / ONNX 情感模型训练与部署；FastAPI / WebSocket / SQLite / Neo4j / Docker；1 年游戏测试经验带来的需求拆解、根因定位与交付节奏把控。"
+			]
+		]
+	},
+	"works": {
+		"section": "工作经验",
+		"entries": [
+			{
+				"company": "莉莉丝游戏",
+				"role": "游戏测试工程师（第三方编制）",
+				"date": "2026.02 – 至今 · 上海",
+				"sub": "项目：研发期保密手游、AFK Journey 运营期项目 ｜ 方向：AI 赋能测试、VLM 黑盒测试、自动化框架与工具开发",
+				"items": [
+					[
+						"VLM 自动化黑盒测试",
+						"以多模态大模型做\"视觉判官\"，在不依赖游戏接口与埋点的前提下对真机截帧做界面理解与断言：OCR / 模板定位元素后由 VLM 输出结构化 JSON 校验（界面错位、渲染穿模、文本截断、血条与伤害数值异常、遮挡黑屏），与 uiautomator / YOLO 状态机串成语义层门控，覆盖 40+ 校验点。"
+					],
+					[
+						"VLM 判官可靠性与评测",
+						"构建 1.2k 张黄金截图集做标注回归，量化漏报 6.8% / 误报 4.1%；靠 few-shot 模板、提示词迭代与小样本微调把判定准确率从 82% 提到 94.6%，失败样本自动回流标签库并沉淀为回归用例，单版本回归省 3 人日。"
+					],
+					[
+						"Agent 驱动真机自动化",
+						"自研 Android 游戏 QA 自动化框架，通过 MCP Server 暴露设备观察、动作执行、任务编排与问题分析工具，Claude Code / Codex 可直接驱动真机跑测；agent 节点支持挂起交接给智能体，交接录制可固化为确定性节点链；配套任务编排 / 任务编辑 Agent 技能。"
+					],
+					[
+						"AI 协同编辑器",
+						"开发 Web 可视化编排器（React 19 + TypeScript / FastAPI + WebSocket），内嵌 Streamable HTTP MCP 供 AI 与人同进程协同编辑任务，文件监视器实时推送变更、冲突由人裁决；真机运行事件经 WebSocket 实时高亮，1093 项自动化测试全量通过。"
+					],
+					[
+						"AI 落地 QA 流程",
+						"建设飞书 Bug 通报机器人（P0 整点通报、Bug 日报）、自然语言建单/改单、Wiki 文档变更监控（已开源）、AI 用例生成、报错根因分析与 GM 修复辅助；编写测试用例质量评分 Agent，沉淀 Claude Code Skills / SubAgent / Hooks 使用规范供团队复用。"
+					],
+					[
+						"回归自动化与 CI/CD",
+						"参与 Editor 侧回归自动化仓库建设（模块化用例、共享 harness、测试知识库、Agent 技能/hooks），日常回归输出断言级报告并做证据链归因；自主搭建 CI/CD 流水线，打通「取包 → 真机自动冒烟/回归 → 报告 → 飞书通知」。"
+					],
+					[
+						"业务测试",
+						"负责 13+ 核心系统的需求评审、测试点拆解、用例设计与回归验证，主导新手引导专项；PerfDog / AI Profiler 性能专项与版本冒烟、构建、支付 SDK 测试；累计处理 650+ 项目问题，结合 Lua 报错、订单状态与资源差异追查根因。"
+					]
+				]
+			},
+			{
+				"company": "铃空游戏",
+				"role": "游戏测试工程师",
+				"date": "2025.06 – 2025.12 · 武汉",
+				"sub": "项目：《昭和米国物语》《太吾绘卷》《少女与学院城》《黑巢：蛇之契约》《勇闯死人谷：暗黑之日》《52 赫兹》等 PC / 主机游戏",
+				"items": [
+					[
+						"AI 辅助战斗测试",
+						"基于技能库、动作树与战斗规则用 AI 生成动作组合测试场景，并用 OpenCV 帧级画面校验辅助识别穿模、特效叠加异常、伤害数字错位等表现问题。"
+					],
+					[
+						"",
+						"基于等价类、边界值、场景法、状态迁移等方法累计覆盖 3000+ 测试点，发现并跟进缺陷与体验问题 450+，高优 Bug 闭环率 100%；搭建 PC 多硬件配置测试矩阵定位卡顿、闪退与适配问题。"
+					]
+				]
+			},
+			{
+				"company": "科大讯飞股份有限公司",
+				"role": "大模型工程师（实习）",
+				"date": "2024.11 – 2025.03 · 合肥",
+				"sub": "项目：星火大模型 · 预训练与模型蒸馏",
+				"items": [
+					[
+						"预训练语料",
+						"参与星火大模型领域语料的清洗、去重与质量过滤（MinHash / SimHash 近似去重、规则过滤、小模型质量打分），负责其中千万级样本语料的重跑与人工抽检，脏数据率由 6.8% 降到 1.4%；配合跑 8 组数据配比对照实验，3 组结论被采纳进入正式训练。"
+					],
+					[
+						"训练链路与稳定性",
+						"在团队 Megatron-LM / DeepSpeed 训练链路上做实验性适配（BF16 混合精度、梯度检查点、FlashAttention），跟训 7B 模型的 loss 与吞吐曲线，协助定位 loss spike、NaN、NCCL 超时等训练异常。"
+					],
+					[
+						"模型蒸馏（KD）",
+						"按既定方案跑 Teacher-Student 蒸馏对照实验（logits KD + 中间层特征对齐 + 数据增强），在温度 / top-k / 数据配比等不同配置下记录 CMMLU、MMLU、GSM8K 分数，参与 7B 教师 → 1.5B 学生的方案选型：参数量压缩约 78%，三项评测平均保留 95%+。"
+					],
+					[
+						"评测工具链",
+						"编写批量推理与打分管线（多任务评测、ppl、吞吐统计、实验对比报表），把单轮评测从人工整理改为脚本一键出报告，减少重复人力。"
+					]
+				]
+			}
+		]
+	},
+	"projects": {
+		"section": "项目经验",
+		"entries": [
+			{
+				"name": "《失律 / What Acts up》· 社交焦虑题材叙事冒险游戏（Steam）",
+				"meta": "最佳创新奖 · 最佳创意奖",
+				"items": [
+					[
+						"获奖",
+						"2026 indiePlay China「最佳创新奖」（CiGA 主办，700+ 作品报名）、BABAUMUT 2026 ACG 创作大赛游戏组「最佳创意奖」；Taipei Game Show 2027 Indie Game Award 最佳剧情 / 最佳社会影响力入围、Indie X 2026「Games for a Better World」提名。"
+					],
+					[
+						"影响力与负责内容",
+						"被前 SIE 全球工作室总裁吉田修平选为 WePlay Expo 2026 全场个人最佳（\"My game of the show\"），4Gamer / GameVu 等海外媒体专题报道；以多窗口的震动、缩放、错位乃至失控作为情绪演出语言（Unity / C#），负责演出系统与 Excel 剧情配表管线、全流程调试；从 21 天 GameJam 原型（TapTap 聚光灯 2025，评分 9.7）迭代到 Steam 商店页与试玩版（AppID 1602890）。"
+					]
+				]
+			},
+			{
+				"name": "Zero / Zero_MCP · 情感引擎驱动的多模态 AI 数字人",
+				"meta": "独立设计与实现 · 372 + 187 commits",
+				"tech": "Python 3.12 / LangGraph / pydantic / MCP（Python SDK + TypeScript）/ PyTorch / ONNX / SQLite / Neo4j / Postgres / Docker",
+				"items": [
+					[
+						"情感 / 认知内核",
+						"「LLM 负责命题内容、确定性引擎负责情绪演化」双路架构：评价桥把文本映射为效价-唤醒 (v,a)，OCC / 价值 / 生存 / 语义多条功能流按显著度竞争\"点燃\"工作空间，瞬时情绪 → 心境 → 态度三时间尺度建模。"
+					],
+					[
+						"LangGraph 编排与记忆",
+						"编排层 → 记忆层 → 存储层三层架构，感知、评价、情感融合、语言、调节、表达、记忆召回多节点链路；结构化 State、条件路由与协议注入解耦 LLM、通道解码器与后端，后端失败隔离不中断主对话，60+ 配置项；短时注意力窗 + 情绪显著性情景记忆，「新近性 × 相关性 × 重要性」三维召回，人设卡 L1 + 大五→PAD L2 + 预置关系 L3 三层人格。"
+					],
+					[
+						"多模态模型与表达",
+						"基于 EmoBank、RAVDESS、WESAD 与人脸表情数据训练情感模型，文本→(v,a) 句向量回归在 EmoBank 官方 test 技能分 0.361（词袋基线 0.028）；情绪解码为语言风格、韵律、生理指标与 13 维 FACS，映射 ARKit / SSML / VTube Studio 驱动本地 TTS 口型同步；EDA+HRV / 语音 / 视觉三模态先验竞争融合。"
+					],
+					[
+						"MCP 与跨仓契约",
+						"Zero 以 MCP server 暴露 open_session / step 等五工具（stdio / Streamable HTTP）；Zero_MCP 把 Zero 当外部服务，pydantic 契约层镜像两仓数据形状 + 45 条跨仓回归，客户端 Bearer 鉴权、错误码分级与跨重启恢复（resume）。"
+					],
+					[
+						"桌面 Agent 与安全门",
+						"UIA + RapidOCR + PrintWindow 后台窗口感知，三级动作白名单 + TOCTOU 二次截图 + 越权词表过滤；真实钉钉 7 个界面标定 7/7 通过；约 1.9k 自动化用例 + 53 条行为 evals 全绿，ruff + mypy strict。"
+					]
+				]
+			},
+			{
+				"name": "Lacuna · 半生成式叙事引擎（视觉小说向，开源）",
+				"meta": "Python / Claude API / ollama / vLLM / SQLite / YAML",
+				"tech": "",
+				"items": [
+					[
+						"作者—LLM—玩家划界",
+						"Canon（硬设定与关系数值，硬事实优先）/ Memory（关键词 + embedding 混合召回 × 时间衰减 × 情感权重）/ Scene Contract（must_establish / must_not_reveal / NPC 知情边界）三层，LLM 只在受控空白内生成对白与细节。"
+					],
+					[
+						"审计与评测",
+						"每场景由轻量判官检查遗漏与泄露写入 audit.jsonl，作者改 YAML 迭代而非 retry；流式首字 1–2s；主模型 / 判官 / embedding 可分别指向 Claude、ollama、vLLM，并对 qwen2.5 7b / 14b 做过泄露率与判官准确率评测。"
+					]
+				]
+			},
+			{
+				"name": "Android 游戏 QA 自动化框架 + Web 可视化编排器（Agent 驱动真机测试）",
+				"meta": "独立开发 · 1093 项自动化测试",
+				"tech": "Python / adb / uiautomator / OCR / OpenCV / YOLO / MCP ｜ React 19 / TypeScript / React Flow / FastAPI / WebSocket",
+				"items": [
+					[
+						"识别门控与工具面",
+						"uiautomator / OCR / 模板与 ORB 特征 / YOLO 及 and-or 组合识别，节点先确认界面再执行；优先级分支、超时兜底、断点续跑、bug-skip、watchdog 负向断言 + 崩溃/ANR 监控 + 截图日志黑匣子；MCP Server 暴露设备观察、动作执行与任务编排工具，Claude Code / Codex 直接驱动真机，agent 节点可挂起交接并固化为确定性节点链。"
+					]
+				]
+			}
+		]
+	},
+	"skills": {
+		"section": "技能特长",
+		"items": [
+			[
+				"LLM 训练与蒸馏",
+				"Megatron-LM / DeepSpeed 预训练（TP/PP/DP + ZeRO、BF16、梯度检查点、FlashAttention）、语料清洗去重与数据配比、Teacher-Student 蒸馏（logits KD、特征对齐、拒绝采样 / CoT 合成）、模型评测（CMMLU / MMLU / GSM8K、ppl、MFU / 吞吐 profiling）。"
+			],
+			[
+				"LLM / Agent 开发",
+				"LangGraph 多节点编排、MCP Server / Client（stdio / Streamable HTTP、鉴权、重连、契约测试）、Claude Code Skills / SubAgent / Hooks / Memory、结构化输出与协议注入、知识库 / RAG 混合召回。"
+			],
+			[
+				"模型、多模态与视觉",
+				"PyTorch、TensorFlow、ONNX、LSTM / CNN；VLM 视觉判官（Qwen2.5-VL 类）与结构化断言、OpenCV / OCR / YOLO 视觉感知；情感计算（OCC、PAD、FACS），EmoBank / RAVDESS / WESAD 多模态训练与评测。"
+			],
+			[
+				"工程与部署",
+				"Python 3.12、TypeScript / React、C# / Unity、FastAPI / WebSocket、SQLite / Neo4j / PostgreSQL / Redis、Docker / Linux / Git / Jenkins CI/CD、pytest / vitest、ruff / mypy。"
+			],
+			[
+				"AI 质量工程",
+				"大模型效果评测与竞品对比、VLM 黑盒视觉断言、Agent 行为 evals、协议契约测试、确定性回放、Agent 安全操控（动作白名单、TOCTOU 二次截图、人工确认门）。"
+			]
+		]
+	},
+	"extras": {
+		"section": "技术影响力与补充",
+		"items": [
+			[
+				"",
+				"GitHub WizardHeHeJun：Zero / Zero_MCP / kng / Lacuna，以及 feishu-doc-monitor（飞书 Wiki 子树变更监控：DFS 展开、SQLite 基线 diff、分级卡片通知私聊 / 群 / 评论）等开源项目；自建技术博客 11 篇，覆盖 AI Agent、MCP、情感引擎、自动化测试。"
+			],
+			[
+				"",
+				"48H GameJam 作品《旧室》配套 Unity Editor HTTP 验证桥供 AI Agent 脚本化回归；本科毕设完成婴儿哭声多模态深度学习模型。"
+			]
+		]
+	}
+}
