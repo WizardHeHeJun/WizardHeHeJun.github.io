@@ -6,10 +6,11 @@ import { SITE_TITLE } from '../consts';
 import resume from '../data/resume.json';
 
 const { header: resumeHeader, education: resumeEdu, strengths, works, projects, skills, extras } = resume;
-// 博客是公开页面：手机号 / 邮箱不外露
-const resumeContact = resumeHeader.contact.filter((c) => !/@/.test(c) && !/^1\d{10}$/.test(c));
-const resumeCity = resumeContact[0];
-const resumeMeta = resumeContact.slice(1);
+// 博客是公开页面：手机号 / 邮箱 / 城市 / 求职状态都不外露，姓名用昵称代替
+const resumeMeta = resumeHeader.contact.filter(
+	(c) => !/@/.test(c) && !/^1\d{10}$/.test(c) && !/到岗/.test(c) && c !== '上海',
+);
+const displayName = 'WizardHeHeJun';
 ---
 
 <!doctype html>
@@ -17,19 +18,19 @@ const resumeMeta = resumeContact.slice(1);
 	<head>
 		<BaseHead
 			title={`简历 · ${SITE_TITLE}`}
-			description="姚玮烨的简历：AI 应用开发、Agent 与 MCP 工程化、大模型评测与蒸馏"
+			description="WizardHeHeJun 的简历：AI 应用开发、Agent 与 MCP 工程化、大模型评测与蒸馏"
 		/>
+		<meta name="robots" content="noindex, nofollow" />
 	</head>
 	<body>
 		<Header />
 		<main>
 <section class="resume-doc" id="resume">
 				<header class="doc-head">
-					<h1 class="doc-name">{resumeHeader.name}</h1>
+					<h1 class="doc-name">{displayName}</h1>
 					<p class="doc-position">{resumeHeader.title}</p>
 
 					<p class="doc-contact">
-						<span>{resumeCity}</span>
 						{resumeMeta.map((m) => <span>{m}</span>)}
 						<a href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">GitHub</a>
 					</p>

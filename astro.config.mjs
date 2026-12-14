@@ -23,7 +23,7 @@ const remarkPlugins = [
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://wizardhehejun.github.io',
-	integrations: [mdx({ remarkPlugins }), sitemap(), pagefind()],
+	integrations: [mdx({ remarkPlugins }), sitemap({ filter: (page) => !page.includes('/resume') }), pagefind()],
 	markdown: {
 		remarkPlugins,
 		// shiki 默认 github-dark；玻璃白底上反差太大，改成 light 主题
