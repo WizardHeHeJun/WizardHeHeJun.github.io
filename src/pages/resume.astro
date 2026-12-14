@@ -7,10 +7,17 @@ import resume from '../data/resume.json';
 
 const { header: resumeHeader, education: resumeEdu, strengths, works, projects, skills, extras } = resume;
 // 博客是公开页面：手机号 / 邮箱 / 城市 / 求职状态都不外露，姓名用昵称代替
-const resumeMeta = resumeHeader.contact.filter(
-	(c) => !/@/.test(c) && !/^1\d{10}$/.test(c) && !/到岗/.test(c) && c !== '上海',
-);
 const displayName = 'WizardHeHeJun';
+const current = works.entries[0];
+
+const sections = [
+	{ id: 'edu', kicker: 'EDUCATION', title: resumeEdu.section },
+	{ id: 'strengths', kicker: 'STRENGTHS', title: strengths.section },
+	{ id: 'works', kicker: 'EXPERIENCE', title: works.section },
+	{ id: 'projects', kicker: 'PROJECTS', title: projects.section },
+	{ id: 'skills', kicker: 'SKILLS', title: skills.section },
+	{ id: 'more', kicker: 'MORE', title: extras.section },
+];
 ---
 
 <!doctype html>
@@ -24,70 +31,82 @@ const displayName = 'WizardHeHeJun';
 	</head>
 	<body>
 		<Header />
-		<main>
-<section class="resume-doc" id="resume">
-				<header class="doc-head">
-					<h1 class="doc-name">{displayName}</h1>
-					<p class="doc-position">{resumeHeader.title}</p>
+		<main class="wrap">
+			<!-- ━━━━━━━━━━ Hero ━━━━━━━━━━ -->
+			<section class="hero card">
+				<p class="pill">
+					<span class="dot"></span>
+					{current.date.split(' · ')[0]} 至今 · {current.company} · {current.role}
+				</p>
+				<h1>你好，我是 {displayName}。</h1>
+				<p class="role">{resumeHeader.title} · AI Agent · 大模型应用</p>
+				<p class="lead">
+					把 LLM 接进真实生产流程：用 Claude Code / Codex 驱动 Android 真机做自动化，搭 VLM 黑盒视觉判官与 AI 工作流；也做过大模型预训练与蒸馏实验，拿过 indiePlay 最佳创新奖。
+				</p>
+				<div class="hero-actions">
+					<a class="btn primary" href="#works">工作经历</a>
+					<a class="btn" href="#projects">项目经历</a>
+				</div>
+				<p class="hero-links">
+					<a href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">GitHub</a>
+					<a href="/about">关于我</a>
+				</p>
+			</section>
 
-					<p class="doc-contact">
-						{resumeMeta.map((m) => <span>{m}</span>)}
-						<a href="https://github.com/WizardHeHeJun" target="_blank" rel="noopener">GitHub</a>
-					</p>
-
-					<div class="doc-chips">
-						<span class="doc-chip">Python</span>
-						<span class="doc-chip">TypeScript</span>
-						<span class="doc-chip">PyTorch</span>
-						<span class="doc-chip">LangGraph</span>
-						<span class="doc-chip">MCP</span>
-						<span class="doc-chip">Unity</span>
-					</div>
-
-					<div class="doc-stats">
-						<span><b>{works.entries.length}</b> 段工作经历</span>
-						<span><b>{projects.entries.length}</b> 个项目 / 开源作品</span>
-						<span><b>3</b> 类 AI 落地：Agent · VLM · 大模型</span>
-					</div>
+			<!-- ━━━━━━━━━━ 01 教育背景 ━━━━━━━━━━ -->
+			<section class="block" id="edu">
+				<header class="block-head">
+					<span class="kicker">01 / {sections[0].kicker}</span>
+					<h2>{resumeEdu.section}</h2>
 				</header>
-
-				<section class="doc-sec">
-					<h2><span class="doc-num">01.</span>{resumeEdu.section}</h2>
-					<div class="doc-entry">
-						<div class="doc-entry-head">
-							<h3>{resumeEdu.title}</h3>
-							<span class="doc-time">{resumeEdu.date}</span>
-						</div>
-						<p class="doc-summary">{resumeEdu.sub}</p>
+				<article class="card">
+					<div class="row">
+						<h3>{resumeEdu.title}</h3>
+						<span class="time">{resumeEdu.date}</span>
 					</div>
-				</section>
+					<p class="desc">{resumeEdu.sub}</p>
+				</article>
+			</section>
 
-				<section class="doc-sec">
-					<h2><span class="doc-num">02.</span>{strengths.section}</h2>
-					<ul class="doc-list">
-						{
-							strengths.items.map(([label, text]) => (
-								<li>
-									<strong>{label}：</strong>
-									{text}
-								</li>
-							))
-						}
-					</ul>
-				</section>
+			<!-- ━━━━━━━━━━ 02 核心优势 ━━━━━━━━━━ -->
+			<section class="block" id="strengths">
+				<header class="block-head">
+					<span class="kicker">02 / {sections[1].kicker}</span>
+					<h2>{strengths.section}</h2>
+					<p class="block-desc">从大模型训练侧到 AI 应用落地，能和研发一起把想法做成能跑、能验证的东西。</p>
+				</header>
+				<div class="grid">
+					{
+						strengths.items.map(([label, text]) => (
+							<article class="card mini">
+								<h3>{label}</h3>
+								<p>{text}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
 
-				<section class="doc-sec">
-					<h2><span class="doc-num">03.</span>{works.section}</h2>
+			<!-- ━━━━━━━━━━ 03 工作经历 ━━━━━━━━━━ -->
+			<section class="block" id="works">
+				<header class="block-head">
+					<span class="kicker">03 / {sections[2].kicker}</span>
+					<h2>{works.section}</h2>
+					<p class="block-desc">游戏行业里的 AI 落地实践：把自动化、VLM 评测和 Agent 工具接进日常 QA。</p>
+				</header>
+				<div class="stack">
 					{
 						works.entries.map((e) => (
-							<div class="doc-entry">
-								<div class="doc-entry-head">
-									<h3>{e.company}</h3>
-									<span class="doc-role">{e.role}</span>
-									<span class="doc-time">{e.date}</span>
+							<article class="card">
+								<div class="row">
+									<h3>
+										{e.company}
+										<span class="role-tag">{e.role}</span>
+									</h3>
+									<span class="time">{e.date}</span>
 								</div>
-								<p class="doc-summary">{e.sub}</p>
-								<ul class="doc-list">
+								<p class="desc">{e.sub}</p>
+								<ul class="items">
 									{e.items.map(([label, text]) => (
 										<li>
 											{label && <strong>{label}：</strong>}
@@ -95,27 +114,29 @@ const displayName = 'WizardHeHeJun';
 										</li>
 									))}
 								</ul>
-							</div>
+							</article>
 						))
 					}
-				</section>
+				</div>
+			</section>
 
-				<section class="doc-sec">
-					<h2><span class="doc-num">04.</span>{projects.section}</h2>
+			<!-- ━━━━━━━━━━ 04 项目经历 ━━━━━━━━━━ -->
+			<section class="block" id="projects">
+				<header class="block-head">
+					<span class="kicker">04 / {sections[3].kicker}</span>
+					<h2>{projects.section}</h2>
+					<p class="block-desc">独立做完、并且能拿出手的作品——有独立游戏，也有开源 Agent 与自动化工具。</p>
+				</header>
+				<div class="stack">
 					{
 						projects.entries.map((e) => (
-							<div class="doc-entry">
-								<div class="doc-entry-head">
+							<article class="card">
+								<div class="row">
 									<h3>{e.name}</h3>
-									<span class="doc-time">{e.meta}</span>
+									<span class="time">{e.meta}</span>
 								</div>
-								{e.tech && (
-									<p class="doc-tech">
-										<b>技术栈</b>
-										{e.tech}
-									</p>
-								)}
-								<ul class="doc-list">
+								{e.tech && <p class="tech">{e.tech}</p>}
+								<ul class="items">
 									{e.items.map(([label, text]) => (
 										<li>
 											{label && <strong>{label}：</strong>}
@@ -123,28 +144,40 @@ const displayName = 'WizardHeHeJun';
 										</li>
 									))}
 								</ul>
-							</div>
+							</article>
 						))
 					}
-				</section>
+				</div>
+			</section>
 
-				<section class="doc-sec">
-					<h2><span class="doc-num">05.</span>{skills.section}</h2>
-					<ul class="doc-skills">
+			<!-- ━━━━━━━━━━ 05 技能特长 ━━━━━━━━━━ -->
+			<section class="block" id="skills">
+				<header class="block-head">
+					<span class="kicker">05 / {sections[4].kicker}</span>
+					<h2>{skills.section}</h2>
+				</header>
+				<article class="card">
+					<ul class="skills">
 						{
 							skills.items.map(([label, text]) => (
 								<li>
-									<strong>{label}：</strong>
-									{text}
+									<strong>{label}</strong>
+									<span>{text}</span>
 								</li>
 							))
 						}
 					</ul>
-				</section>
+				</article>
+			</section>
 
-				<section class="doc-sec">
-					<h2><span class="doc-num">06.</span>{extras.section}</h2>
-					<ul class="doc-list">
+			<!-- ━━━━━━━━━━ 06 技术影响力与补充 ━━━━━━━━━━ -->
+			<section class="block" id="more">
+				<header class="block-head">
+					<span class="kicker">06 / {sections[5].kicker}</span>
+					<h2>{extras.section}</h2>
+				</header>
+				<article class="card">
+					<ul class="items">
 						{
 							extras.items.map(([label, text]) => (
 								<li>
@@ -154,267 +187,321 @@ const displayName = 'WizardHeHeJun';
 							))
 						}
 					</ul>
-				</section>
+				</article>
 			</section>
 		</main>
 		<Footer />
 
 		<style>
-			main {
-				width: min(920px, 100% - 2em);
+			.wrap {
+				--ink: #09090b;
+				--muted: #6b7280;
+				--line: #e5e7eb;
+				--accent: #2563eb;
+				--mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans SC', monospace;
+
+				width: min(1080px, 100% - 2em);
 				margin: 1.6em auto 3.5em;
-			}
-
-/* —— 简历区块（复刻参考站的信息排版） —— */
-			.resume-doc {
-				scroll-margin-top: 90px;
-				--doc-ink: #1c1a17;
-				--doc-accent: #2337ff;
-				--doc-muted: #5c574d;
-				--doc-line: rgba(28, 26, 23, 0.12);
-				--doc-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans SC', monospace;
-
-				padding: 2.4em 2.4em 2em;
-				border-radius: 18px;
-				background: rgba(255, 255, 255, 0.78);
-				-webkit-backdrop-filter: blur(18px) saturate(180%);
-				backdrop-filter: blur(18px) saturate(180%);
-				border: 1px solid rgba(255, 255, 255, 0.45);
-				box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-				color: var(--doc-ink);
-				font-size: 0.94em;
+				color: var(--ink);
+				font-size: clamp(14px, 0.3vw + 13px, 15.5px);
 				line-height: 1.75;
-				text-align: left;
 			}
 
-			.resume-doc .doc-head {
-				padding-bottom: 1.1em;
-				border-bottom: 1px solid var(--doc-line);
+			.card {
+				background: rgba(255, 255, 255, 0.94);
+				border: 1px solid rgba(9, 9, 11, 0.08);
+				border-radius: 16px;
+				padding: 1.5em 1.6em;
+				box-shadow:
+					0 1px 2px rgba(16, 24, 40, 0.04),
+					0 10px 26px rgba(16, 24, 40, 0.05);
 			}
 
-			.resume-doc .doc-name {
+			/* ── Hero ── */
+			.hero {
+				text-align: center;
+				padding: 2.6em 2em 2.2em;
+			}
+
+			.pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.5em;
+				margin: 0 0 1.2em;
+				padding: 0.32em 0.95em;
+				border-radius: 999px;
+				border: 1px solid var(--line);
+				background: #fafafa;
+				font-size: 0.78em;
+				color: var(--muted);
+				font-family: var(--mono);
+			}
+
+			.pill .dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: #22c55e;
+			}
+
+			.hero h1 {
 				margin: 0;
-				font-size: 1.9em;
-				font-weight: 700;
-				line-height: 1.2;
-				letter-spacing: 0.04em;
+				font-size: clamp(1.7rem, 3.4vw + 0.6rem, 2.7rem);
+				font-weight: 800;
+				letter-spacing: -0.01em;
+				line-height: 1.25;
 			}
 
-			.resume-doc .doc-position {
-				margin: 0.3em 0 0;
-				font-size: 1em;
+			.hero .role {
+				margin: 0.55em 0 0;
+				font-size: 1.05em;
 				font-weight: 600;
-				color: var(--doc-accent);
+				color: var(--accent);
 			}
 
-			.resume-doc .doc-contact {
+			.hero .lead {
+				max-width: 62ch;
+				margin: 1em auto 0;
+				font-size: 0.94em;
+				color: var(--muted);
+			}
+
+			.hero-actions {
 				display: flex;
 				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.6em;
+				margin-top: 1.5em;
+			}
+
+			.btn {
+				display: inline-flex;
 				align-items: center;
-				gap: 0.25em 0.9em;
-				margin: 0.75em 0 0;
-				font-size: 0.84em;
-				color: var(--doc-muted);
+				gap: 0.4em;
+				padding: 0.5em 1.25em;
+				border-radius: 999px;
+				font-size: 0.88em;
+				font-weight: 600;
+				text-decoration: none;
+				color: var(--ink);
+				background: #fff;
+				border: 1px solid var(--line);
+				transition: border-color 0.2s ease, color 0.2s ease;
 			}
 
-			.resume-doc .doc-contact > * + *::before {
-				content: '|';
-				margin-right: 0.9em;
-				color: var(--doc-line);
+			.btn:hover {
+				border-color: var(--accent);
+				color: var(--accent);
 			}
 
-			.resume-doc .doc-contact a {
-				color: var(--doc-muted);
+			.btn.primary {
+				background: #18181b;
+				border-color: #18181b;
+				color: #fff;
+			}
+
+			.btn.primary:hover {
+				filter: brightness(1.12);
+				color: #fff;
+			}
+
+			.hero-links {
+				display: flex;
+				justify-content: center;
+				flex-wrap: wrap;
+				gap: 0.4em 1.4em;
+				margin: 1.1em 0 0;
+				font-size: 0.82em;
+				color: var(--muted);
+			}
+
+			.hero-links a {
+				color: var(--muted);
 				text-decoration: none;
 				border-bottom: 1px dotted currentColor;
 			}
 
-			.resume-doc .doc-contact a:hover {
-				color: var(--doc-accent);
+			.hero-links a:hover {
+				color: var(--accent);
 			}
 
-			.resume-doc .doc-chips {
+			/* ── 章节 ── */
+			.block {
+				margin-top: 3em;
+				scroll-margin-top: 90px;
+			}
+
+			.block-head {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 0.4em;
-				margin-top: 0.8em;
+				align-items: baseline;
+				gap: 0.2em 1.2em;
+				margin-bottom: 1.1em;
 			}
 
-			.resume-doc .doc-chip {
-				font-family: var(--doc-mono);
-				font-size: 0.72em;
-				line-height: 1.5;
-				padding: 1px 7px;
-				border-radius: 4px;
-				border: 1px solid var(--doc-line);
-				color: var(--doc-muted);
-			}
-
-			.resume-doc .doc-stats {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.4em 1.6em;
-				margin-top: 0.9em;
-				padding: 0.5em 0.85em;
-				border: 1px solid var(--doc-line);
-				border-radius: 6px;
-				font-family: var(--doc-mono);
+			.kicker {
+				width: 100%;
+				font-family: var(--mono);
 				font-size: 0.76em;
-				color: var(--doc-muted);
+				letter-spacing: 0.14em;
+				color: #9ca3af;
 			}
 
-			.resume-doc .doc-stats b {
-				color: var(--doc-accent);
-				font-weight: 700;
+			.block-head h2 {
+				margin: 0;
+				font-size: 1.55em;
+				font-weight: 800;
+				letter-spacing: -0.01em;
 			}
 
-			.resume-doc .doc-sec {
-				padding: 1.15em 0 0.3em;
-				border-top: 1px dashed var(--doc-line);
+			.block-desc {
+				margin: 0;
+				font-size: 0.9em;
+				color: var(--muted);
 			}
 
-			.resume-doc .doc-sec h2 {
+			/* ── 卡片内容 ── */
+			.stack {
 				display: flex;
-				align-items: baseline;
-				gap: 0.55em;
-				margin: 0 0 0.7em;
-				padding-bottom: 0.3em;
-				border-bottom: 1px solid rgba(35, 55, 255, 0.28);
-				font-size: 1.08em;
-				font-weight: 700;
-				color: var(--doc-ink);
-				text-align: left;
+				flex-direction: column;
+				gap: 0.9em;
 			}
 
-			.resume-doc .doc-num {
-				font-family: var(--doc-mono);
-				font-size: 0.85em;
-				font-weight: 600;
-				color: var(--doc-accent);
-			}
-
-			.resume-doc .doc-entry + .doc-entry {
-				margin-top: 1em;
-			}
-
-			.resume-doc .doc-entry-head {
+			.row {
 				display: flex;
 				flex-wrap: wrap;
 				align-items: baseline;
-				gap: 0.15em 0.7em;
+				justify-content: space-between;
+				gap: 0.2em 1em;
 			}
 
-			.resume-doc .doc-entry-head h3 {
+			.row h3 {
 				margin: 0;
-				font-size: 1em;
+				font-size: 1.05em;
 				font-weight: 700;
 				line-height: 1.5;
 			}
 
-			.resume-doc .doc-role {
-				font-size: 0.85em;
+			.role-tag {
+				margin-left: 0.7em;
+				font-size: 0.8em;
 				font-weight: 600;
-				color: var(--doc-accent);
+				color: var(--accent);
 			}
 
-			.resume-doc .doc-time {
-				margin-left: auto;
-				font-family: var(--doc-mono);
+			.time {
+				font-family: var(--mono);
 				font-size: 0.8em;
-				color: var(--doc-muted);
+				color: #9ca3af;
 				white-space: nowrap;
 			}
 
-			.resume-doc .doc-summary {
-				margin: 0.3em 0 0;
-				font-size: 0.86em;
-				color: var(--doc-muted);
+			.desc {
+				margin: 0.5em 0 0;
+				font-size: 0.9em;
+				color: var(--muted);
 			}
 
-			.resume-doc .doc-tech {
-				margin: 0.35em 0 0;
-				font-family: var(--doc-mono);
+			.tech {
+				margin: 0.7em 0 0;
+				padding: 0.35em 0.7em;
+				border-radius: 8px;
+				background: #f9fafb;
+				border: 1px solid #f1f2f4;
+				font-family: var(--mono);
 				font-size: 0.78em;
-				color: var(--doc-muted);
+				color: var(--muted);
 			}
 
-			.resume-doc .doc-tech b {
-				color: var(--doc-ink);
-				font-weight: 600;
-				margin-right: 0.6em;
+			.items {
+				margin: 0.8em 0 0;
+				padding-left: 1.1em;
 			}
 
-			.resume-doc .doc-list {
-				margin: 0.35em 0 0;
-				padding-left: 1.25em;
-			}
-
-			.resume-doc .doc-list li {
-				margin: 0.22em 0;
+			.items li {
+				margin: 0.35em 0;
 				font-size: 0.9em;
 				line-height: 1.78;
-				text-align: justify;
+				color: #374151;
 			}
 
-			.resume-doc .doc-list li::marker {
-				color: var(--doc-accent);
+			.items li::marker {
+				color: var(--accent);
 			}
 
-			.resume-doc strong {
-				color: var(--doc-ink);
+			strong {
+				color: var(--ink);
 				font-weight: 700;
 			}
 
-			.resume-doc .doc-skills {
-				margin: 0.35em 0 0;
+			/* ── 核心优势卡片 ── */
+			.grid {
+				display: grid;
+				gap: 0.9em;
+				grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+			}
+
+			.mini h3 {
+				margin: 0 0 0.35em;
+				font-size: 0.95em;
+				font-weight: 700;
+			}
+
+			.mini p {
+				margin: 0;
+				font-size: 0.86em;
+				line-height: 1.78;
+				color: #4b5563;
+			}
+
+			/* ── 技能 ── */
+			.skills {
+				margin: 0;
 				padding: 0;
 				list-style: none;
-				column-count: 2;
-				column-gap: 2.2rem;
+				display: grid;
+				gap: 0.8em;
 			}
 
-			.resume-doc .doc-skills li {
-				position: relative;
-				padding-left: 1.1em;
-				margin-bottom: 0.4em;
+			.skills li {
+				display: grid;
+				grid-template-columns: 10.5em 1fr;
+				gap: 0.3em 1em;
 				font-size: 0.88em;
-				line-height: 1.7;
-				break-inside: avoid;
+				line-height: 1.75;
+				align-items: baseline;
 			}
 
-			.resume-doc .doc-skills li::before {
-				content: '—';
-				position: absolute;
-				left: 0;
-				color: var(--doc-accent);
+			.skills strong {
+				color: var(--ink);
+				font-weight: 700;
 			}
 
-			@media (max-width: 960px) {
-				.resume-doc .doc-skills {
-					column-count: 1;
-				}
+			.skills span {
+				color: #4b5563;
 			}
 
 			@media (max-width: 640px) {
-				.resume-doc {
-					padding: 1.4em 1.1em 1.5em;
+				.hero {
+					padding: 1.8em 1.2em 1.6em;
 				}
 
-				.resume-doc .doc-time {
-					margin-left: 0;
+				.card {
+					padding: 1.2em 1.15em;
+				}
+
+				.skills li {
+					grid-template-columns: 1fr;
+				}
+
+				.time {
 					white-space: normal;
 				}
+			}
 
-				.resume-doc .doc-list li {
-					text-align: left;
-				}
-
-				.resume-doc .doc-contact {
-					gap: 0.2em 0.5em;
-				}
-
-				.resume-doc .doc-contact > * + *::before {
-					margin-right: 0.5em;
+			@media (prefers-reduced-motion: reduce) {
+				.btn {
+					transition: none;
 				}
 			}
 		</style>
